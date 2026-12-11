@@ -1,21 +1,26 @@
 package minicomputer.hardware;
 
+import java.util.ArrayList;
+
 public class Computer {
     private final String name;
-    private final CPU cpu;
-    private final RAM ram;
-    private final Storage storage;
+    private CPU cpu;
+    private RAM ram;
+    private Storage storage;
     private boolean poweredOn;
+    private final ArrayList<Connectable> devices = new ArrayList<>();
 
-    public Computer(String name, String cpuModel, int cores, int clockMHz,
-            int ramMB, String storageName, int storageGB) {
+    public Computer(String name, CPU cpu, RAM ram, Storage storage) {
+        if (cpu == null || ram == null || storage == null) {
+            throw new IllegalArgumentException("The computer needs a CPU, RAM and storage.");
+        }
         if (name == null || name.trim().equals("")) {
             name = "Computer";
         }
         this.name = name;
-        this.cpu = new CPU(cpuModel, cores, clockMHz);
-        this.ram = new RAM(ramMB);
-        this.storage = new Storage(storageName, storageGB);
+        this.cpu = cpu;
+        this.ram = ram;
+        this.storage = storage;
     }
 
     public boolean powerOn() {
@@ -49,6 +54,56 @@ public class Computer {
 
     public Storage getStorage() {
         return storage;
+    }
+
+    public boolean replaceCpu(CPU newCpu) {
+        if (poweredOn || newCpu == null) {
+            return false;
+        }
+        cpu = newCpu;
+        return true;
+    }
+
+    public boolean replaceRam(RAM newRam) {
+        if (poweredOn || newRam == null) {
+            return false;
+        }
+        ram = newRam;
+        return true;
+    }
+
+    public boolean replaceStorage(Storage newStorage) {
+        if (poweredOn || newStorage == null) {
+            return false;
+        }
+        storage = newStorage;
+        return true;
+    }
+
+    public String connectDevice(Connectable device) {
+        if (device == null || devices.contains(device)) {
+            return null;
+        }
+        devices.add(device);
+        return device.connect();
+    }
+
+    public String disconnectDevice(Connectable device) {
+        if (!devices.remove(device)) {
+            return null;
+        }
+        return device.disconnect();
+    }
+
+    public String getConnectedDevices() {
+        if (devices.isEmpty()) {
+            return "No devices connected.";
+        }
+        String names = "Connected devices:";
+        for (Connectable device : devices) {
+            names += "\n- " + device.getName();
+        }
+        return names;
     }
 
     public String getSpecifications() {
