@@ -1,8 +1,14 @@
 package minicomputer.app;
 
 import java.util.Scanner;
+import minicomputer.hardware.CPU;
 import minicomputer.hardware.Computer;
+import minicomputer.hardware.Connectable;
+import minicomputer.hardware.HDD;
+import minicomputer.hardware.Keyboard;
+import minicomputer.hardware.Printer;
 import minicomputer.hardware.RAM;
+import minicomputer.hardware.SSD;
 import minicomputer.hardware.Storage;
 
 public class Main {
@@ -19,27 +25,55 @@ public class Main {
     private static Computer createComputer(Scanner input) {
         System.out.println("=== Set up your computer ===");
         String name = readName(input, "Computer name: ");
+        CPU cpu = readCpu(input);
+        int ramMB = readNumber(input, "RAM capacity (MB): ", 1);
+        Storage storage = readStorage(input);
+        if (name == null || cpu == null || ramMB == -1 || storage == null) {
+            return null;
+        }
+        return new Computer(name, cpu, new RAM(ramMB), storage);
+    }
+
+    private static CPU readCpu(Scanner input) {
         String model = readName(input, "CPU model: ");
         int cores = readNumber(input, "CPU cores: ", 1);
         int speed = readNumber(input, "CPU speed (MHz): ", 1);
-        int ramMB = readNumber(input, "RAM capacity (MB): ", 1);
-        String storageName = readName(input, "Storage name: ");
-        int storageGB = readNumber(input, "Storage capacity (GB): ", 1);
-
-        if (name == null || model == null || storageName == null || storageGB == -1) {
+        if (model == null || cores == -1 || speed == -1) {
             return null;
         }
-        return new Computer(name, model, cores, speed, ramMB, storageName, storageGB);
+        return new CPU(model, cores, speed);
+    }
+
+    private static Storage readStorage(Scanner input) {
+        String storageName = readName(input, "Storage name: ");
+        int storageGB = readNumber(input, "Storage capacity (GB): ", 1);
+        if (storageName == null || storageGB == -1) {
+            return null;
+        }
+        int type = readNumber(input, "Storage type (1. HDD, 2. SSD): ", 1);
+        while (type > 2) {
+            System.out.println("Choose HDD or SSD.");
+            type = readNumber(input, "Storage type (1. HDD, 2. SSD): ", 1);
+        }
+        if (type == 1) {
+            return new HDD(storageName, storageGB);
+        }
+        if (type == 2) {
+            return new SSD(storageName, storageGB);
+        }
+        return null;
     }
 
     private static void runMenu(Scanner input, Computer computer) {
-        RAM ram = computer.getRam();
-        Storage storage = computer.getStorage();
+        Connectable printer = new Printer();
+        Connectable keyboard = new Keyboard();
         int choice = 1;
 
         while (choice > 0) {
             printMenu();
             choice = readNumber(input, "Choice: ", 0);
+            RAM ram = computer.getRam();
+            Storage storage = computer.getStorage();
 
             if (choice == 1) {
                 if (computer.powerOn()) {
@@ -92,8 +126,10 @@ public class Main {
                 if (amount == -1) {
                     return;
                 }
-                if (storage.store(amount)) {
+                String result = storage.write(amount);
+                if (result != null) {
                     System.out.println("Data stored.");
+                    System.out.println(result);
                 } else {
                     System.out.println("Not enough available storage.");
                 }
@@ -107,10 +143,77 @@ public class Main {
                 } else {
                     System.out.println("Cannot remove more data than is stored.");
                 }
-            } else if (choice > 10) {
+            } else if (choice == 11) {
+                int amount = readNumber(input, "Amount to read (GB): ", 1);
+                if (amount == -1) {
+                    return;
+                }
+                String result = storage.read(amount);
+                if (result != null) {
+                    System.out.println(result);
+                } else {
+                    System.out.println("Cannot read more data than is stored.");
+                }
+            } else if (choice >= 12 && choice <= 14) {
+                upgradeHardware(input, computer, choice);
+            } else if (choice == 15 || choice == 16) {
+                manageDevice(input, computer, printer, keyboard, choice == 15);
+            } else if (choice == 17) {
+                System.out.println(computer.getConnectedDevices());
+            } else if (choice > 17) {
                 System.out.println("Choose one of the listed options.");
             }
         }
+    }
+
+    private static void upgradeHardware(Scanner input, Computer computer, int choice) {
+        if (computer.isPoweredOn()) {
+            System.out.println("Shut down the computer before replacing hardware.");
+            return;
+        }
+        if (choice == 12) {
+            Storage storage = readStorage(input);
+            if (computer.replaceStorage(storage)) {
+                System.out.println("Storage replaced. The new drive is empty.");
+            }
+        } else if (choice == 13) {
+            int capacity = readNumber(input, "New RAM capacity (MB): ", 1);
+            if (capacity != -1 && computer.replaceRam(new RAM(capacity))) {
+                System.out.println("RAM replaced.");
+            }
+        } else if (computer.replaceCpu(readCpu(input))) {
+            System.out.println("CPU replaced.");
+        }
+    }
+
+    private static void manageDevice(Scanner input, Computer computer,
+            Connectable printer, Connectable keyboard, boolean connect) {
+        int choice = readNumber(input, "Device (1. Printer, 2. Keyboard): ", 1);
+        if (choice == -1) {
+            return;
+        }
+        Connectable device;
+        if (choice == 1) {
+            device = printer;
+        } else if (choice == 2) {
+            device = keyboard;
+        } else {
+            System.out.println("Choose Printer or Keyboard.");
+            return;
+        }
+        String message;
+        if (connect) {
+            message = computer.connectDevice(device);
+            if (message == null) {
+                message = device.getName() + " is already connected.";
+            }
+        } else {
+            message = computer.disconnectDevice(device);
+            if (message == null) {
+                message = device.getName() + " is not connected.";
+            }
+        }
+        System.out.println(message);
     }
 
     private static void printMenu() {
@@ -125,6 +228,13 @@ public class Main {
         System.out.println("8. Show storage capacity");
         System.out.println("9. Store data");
         System.out.println("10. Remove data");
+        System.out.println("11. Read data");
+        System.out.println("12. Replace storage");
+        System.out.println("13. Replace RAM");
+        System.out.println("14. Replace CPU");
+        System.out.println("15. Connect a device");
+        System.out.println("16. Disconnect a device");
+        System.out.println("17. Show connected devices");
         System.out.println("0. Exit");
     }
 
