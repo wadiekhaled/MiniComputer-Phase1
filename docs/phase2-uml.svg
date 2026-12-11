@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="1345" viewBox="0 0 1380 1345" role="img" aria-labelledby="title">
+<title id="title">MiniComputer Phase 2 UML class diagram</title>
+<style>
+  text { fill: #192837; font-family: Arial, sans-serif; font-size: 14px; }
+  .title { font-weight: bold; font-size: 24px; }
+  .class { font-weight: bold; font-size: 16px; text-anchor: middle; }
+  .box { stroke: #33485b; fill: white; }
+  .line { stroke: #33485b; stroke-width: 1.4; fill: none; }
+</style>
+<rect width="1380" height="1345" fill="white"/>
+<text class="title" x="25" y="34">MiniComputer Phase 2 UML</text>
+<g transform="translate(437 55)">
+<rect class="box" width="506" height="251"/>
+<rect x="1" y="1" width="504" height="31" fill="#eaf1f6"/>
+<text class="class" x="253.0" y="23">Main</text>
+<path class="line" d="M0 32 H506"/>
+<text x="12" y="51">+ main(args: String[]): void</text>
+<text x="12" y="70">- createComputer(input: Scanner): Computer</text>
+<text x="12" y="89">- readCpu(input: Scanner): CPU</text>
+<text x="12" y="108">- readStorage(input: Scanner): Storage</text>
+<text x="12" y="127">- runMenu(input: Scanner, computer: Computer): void</text>
+<text x="12" y="146">- upgradeHardware(input: Scanner, computer: Computer, choice: int): void</text>
+<text x="12" y="165">- manageDevice(input: Scanner, computer: Computer,</text>
+<text x="12" y="184">    printer: Connectable, keyboard: Connectable, connect: boolean): void</text>
+<text x="12" y="203">- printMenu(): void</text>
+<text x="12" y="222">- readName(input: Scanner, prompt: String): String</text>
+<text x="12" y="241">- readNumber(input: Scanner, prompt: String, minimum: int): int</text>
+</g>
+<g transform="translate(437 346)">
+<rect class="box" width="506" height="432"/>
+<rect x="1" y="1" width="504" height="31" fill="#eaf1f6"/>
+<text class="class" x="253.0" y="23">Computer</text>
+<path class="line" d="M0 32 H506"/>
+<text x="12" y="51">- name: String</text>
+<text x="12" y="70">- cpu: CPU</text>
+<text x="12" y="89">- ram: RAM</text>
+<text x="12" y="108">- storage: Storage</text>
+<text x="12" y="127">- poweredOn: boolean</text>
+<text x="12" y="146">- devices: ArrayList&lt;Connectable&gt;</text>
+<path class="line" d="M0 156 H506"/>
+<text x="12" y="175">+ Computer(name: String, cpu: CPU, ram: RAM, storage: Storage)</text>
+<text x="12" y="194">+ powerOn(): boolean</text>
+<text x="12" y="213">+ shutDown(): boolean</text>
+<text x="12" y="232">+ isPoweredOn(): boolean</text>
+<text x="12" y="251">+ getCpu(): CPU</text>
+<text x="12" y="270">+ getRam(): RAM</text>
+<text x="12" y="289">+ getStorage(): Storage</text>
+<text x="12" y="308">+ replaceCpu(newCpu: CPU): boolean</text>
+<text x="12" y="327">+ replaceRam(newRam: RAM): boolean</text>
+<text x="12" y="346">+ replaceStorage(newStorage: Storage): boolean</text>
+<text x="12" y="365">+ connectDevice(device: Connectable): String</text>
+<text x="12" y="384">+ disconnectDevice(device: Connectable): String</text>
+<text x="12" y="403">+ getConnectedDevices(): String</text>
+<text x="12" y="422">+ getSpecifications(): String</text>
+</g>
+<g transform="translate(25 833)">
+<rect class="box" width="320" height="242"/>
+<rect x="1" y="1" width="318" height="31" fill="#eaf1f6"/>
+<text class="class" x="160.0" y="23">CPU</text>
+<path class="line" d="M0 32 H320"/>
+<text x="12" y="51">- model: String</text>
+<text x="12" y="70">- cores: int</text>
+<text x="12" y="89">- clockMHz: int</text>
+<text x="12" y="108">- accumulator: int</text>
+<text x="12" y="127">- programCounter: int</text>
+<path class="line" d="M0 137 H320"/>
+<text x="12" y="156">+ CPU(model: String, cores: int, clockMHz: int)</text>
+<text x="12" y="175">+ getAccumulator(): int</text>
+<text x="12" y="194">+ getProgramCounter(): int</text>
+<text x="12" y="213">+ resetRegisters(): void</text>
+<text x="12" y="232">+ getSpecifications(): String</text>
+</g>
+<g transform="translate(359 833)">
+<rect class="box" width="248" height="204"/>
+<rect x="1" y="1" width="246" height="31" fill="#eaf1f6"/>
+<text class="class" x="124.0" y="23">RAM</text>
+<path class="line" d="M0 32 H248"/>
+<text x="12" y="51">- totalMB: int</text>
+<text x="12" y="70">- usedMB: int</text>
+<path class="line" d="M0 80 H248"/>
+<text x="12" y="99">+ RAM(totalMB: int)</text>
+<text x="12" y="118">+ getTotalMB(): int</text>
+<text x="12" y="137">+ getUsedMB(): int</text>
+<text x="12" y="156">+ getAvailableMB(): int</text>
+<text x="12" y="175">+ allocate(amountMB: int): boolean</text>
+<text x="12" y="194">+ release(amountMB: int): boolean</text>
+</g>
+<g transform="translate(616 833)">
+<rect class="box" width="300" height="277"/>
+<rect x="1" y="1" width="298" height="47" fill="#eaf1f6"/>
+<text x="150.0" y="18" text-anchor="middle">«abstract»</text>
+<text class="class" x="150.0" y="39">Storage</text>
+<path class="line" d="M0 48 H300"/>
+<text x="12" y="67">- name: String</text>
+<text x="12" y="86">- totalGB: int</text>
+<text x="12" y="105">- usedGB: int</text>
+<path class="line" d="M0 115 H300"/>
+<text x="12" y="134"># Storage(name: String, totalGB: int)</text>
+<text x="12" y="153">+ getAvailableGB(): int</text>
+<text x="12" y="172">+ read(amountGB: int): String {abstract}</text>
+<text x="12" y="191">+ write(amountGB: int): String {abstract}</text>
+<text x="12" y="210"># canRead(amountGB: int): boolean</text>
+<text x="12" y="229">+ store(amountGB: int): boolean</text>
+<text x="12" y="248">+ remove(amountGB: int): boolean</text>
+<text x="12" y="267">+ getSpecifications(): String</text>
+</g>
+<g transform="translate(1000 833)">
+<rect class="box" width="290" height="115"/>
+<rect x="1" y="1" width="288" height="47" fill="#eaf1f6"/>
+<text x="145.0" y="18" text-anchor="middle">«interface»</text>
+<text class="class" x="145.0" y="39">Connectable</text>
+<path class="line" d="M0 48 H290"/>
+<text x="12" y="67">+ getName(): String</text>
+<text x="12" y="86">+ connect(): String</text>
+<text x="12" y="105">+ disconnect(): String</text>
+</g>
+<g transform="translate(476 1197)">
+<rect class="box" width="233" height="118"/>
+<rect x="1" y="1" width="231" height="31" fill="#eaf1f6"/>
+<text class="class" x="116.5" y="23">HDD</text>
+<path class="line" d="M0 32 H233"/>
+<text x="12" y="51">+ HDD(name: String, totalGB: int)</text>
+<text x="12" y="70">+ read(amountGB: int): String</text>
+<text x="12" y="89">+ write(amountGB: int): String</text>
+<text x="12" y="108">+ getSpecifications(): String</text>
+</g>
+<g transform="translate(731 1197)">
+<rect class="box" width="233" height="118"/>
+<rect x="1" y="1" width="231" height="31" fill="#eaf1f6"/>
+<text class="class" x="116.5" y="23">SSD</text>
+<path class="line" d="M0 32 H233"/>
+<text x="12" y="51">+ SSD(name: String, totalGB: int)</text>
+<text x="12" y="70">+ read(amountGB: int): String</text>
+<text x="12" y="89">+ write(amountGB: int): String</text>
+<text x="12" y="108">+ getSpecifications(): String</text>
+</g>
+<g transform="translate(980 1197)">
+<rect class="box" width="190" height="99"/>
+<rect x="1" y="1" width="188" height="31" fill="#eaf1f6"/>
+<text class="class" x="95.0" y="23">Printer</text>
+<path class="line" d="M0 32 H190"/>
+<text x="12" y="51">+ getName(): String</text>
+<text x="12" y="70">+ connect(): String</text>
+<text x="12" y="89">+ disconnect(): String</text>
+</g>
+<g transform="translate(1180 1197)">
+<rect class="box" width="190" height="99"/>
+<rect x="1" y="1" width="188" height="31" fill="#eaf1f6"/>
+<text class="class" x="95.0" y="23">Keyboard</text>
+<path class="line" d="M0 32 H190"/>
+<text x="12" y="51">+ getName(): String</text>
+<text x="12" y="70">+ connect(): String</text>
+<text x="12" y="89">+ disconnect(): String</text>
+</g>
+<path class="line" d="M690 306 V346 M684 336 L690 346 L696 336" stroke-dasharray="5 4"/>
+<text x="705" y="329">creates and uses</text>
+<path stroke="#33485b" fill="white" d="M486 778 l7 8 -7 8 -7 -8 Z"/>
+<path class="line" d="M486 794 V801 H180 V833"/>
+<text x="494" y="806">1</text>
+<text x="188" y="824">1</text>
+<path stroke="#33485b" fill="white" d="M572 778 l7 8 -7 8 -7 -8 Z"/>
+<path class="line" d="M572 794 V811 H473 V833"/>
+<text x="580" y="806">1</text>
+<text x="481" y="824">1</text>
+<path stroke="#33485b" fill="white" d="M765 778 l7 8 -7 8 -7 -8 Z"/>
+<path class="line" d="M765 794 V833"/>
+<text x="773" y="806">1</text>
+<text x="773" y="824">1</text>
+<path class="line" d="M879 778 V796 H1145 V833"/>
+<text x="887" y="796">1</text>
+<text x="1156" y="824">0..*</text>
+<path class="line" d="M592 1197 V1161 H766 V1126"/>
+<path d="M766 1110 l-9 16 h18 Z" stroke="#33485b" fill="white"/>
+<path class="line" d="M847 1197 V1161 H766 V1126"/>
+<path d="M766 1110 l-9 16 h18 Z" stroke="#33485b" fill="white"/>
+<path class="line" d="M1075 1197 V1140 H1145 V964" stroke-dasharray="5 4"/>
+<path d="M1145 948 l-9 16 h18 Z" stroke="#33485b" fill="white"/>
+<path class="line" d="M1275 1197 V1140 H1145 V964" stroke-dasharray="5 4"/>
+<path d="M1145 948 l-9 16 h18 Z" stroke="#33485b" fill="white"/>
+</svg>
