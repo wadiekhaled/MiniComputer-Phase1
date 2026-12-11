@@ -1,11 +1,11 @@
 package minicomputer.hardware;
 
-public class Storage {
+public abstract class Storage {
     private final String name;
     private final int totalGB;
     private int usedGB;
 
-    public Storage(String name, int totalGB) {
+    protected Storage(String name, int totalGB) {
         if (name == null || name.trim().equals("")) {
             name = "Storage";
         }
@@ -18,6 +18,14 @@ public class Storage {
 
     public int getAvailableGB() {
         return totalGB - usedGB;
+    }
+
+    public abstract String read(int amountGB);
+
+    public abstract String write(int amountGB);
+
+    protected boolean canRead(int amountGB) {
+        return amountGB > 0 && amountGB <= usedGB;
     }
 
     public boolean store(int amountGB) {
